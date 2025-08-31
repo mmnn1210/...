@@ -1,0 +1,177 @@
+body {
+  font-family: 'Cairo', sans-serif;
+  background: linear-gradient(to right, #f3e5f5, #e8f5e9);
+  text-align: center;
+  padding: 20px;
+  direction: rtl;
+}
+
+h1 {
+  color: #6a1b9a;
+  margin-bottom: 30px;
+  font-size: 28px;
+}
+
+.map {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  position: relative;
+}
+
+.station {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 15px 25px;
+  width: 220px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+  font-weight: bold;
+  font-size: 18px;
+  animation: pulse 2s infinite;
+}
+
+.station:hover {
+  transform: scale(1.05);
+}
+
+.station:nth-child(1) { background-color: #ffccbc; }
+.station:nth-child(2) { background-color: #dcedc8; }
+.station:nth-child(3) { background-color: #b3e5fc; }
+.station:nth-child(4) { background-color: #e1bee7; }
+.station:nth-child(5) { background-color: #ffe082; }
+.station:nth-child(6) { background-color: #c8e6c9; }
+
+.treasure {
+  position: relative;
+  margin-top: 40px;
+}
+
+.treasure img {
+  width: 160px;
+  animation: glow 3s infinite;
+}
+
+.light {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 24px;
+  color: gold;
+  font-weight: bold;
+  text-shadow: 0 0 10px #fff;
+}
+
+.popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #ffffff;
+  border: 2px solid #6a1b9a;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+  display: none;
+  z-index: 1000;
+  width: 320px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+#close {
+  position: absolute;
+  top: 5px;
+  left: 10px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #6a1b9a;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes glow {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(1.5); }
+  100% { filter: brightness(1); }
+}
+/* استجابة للشاشات الصغيرة */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 22px;
+    padding: 10px;
+  }
+
+  .station {
+    width: 90%;
+    font-size: 16px;
+    padding: 12px;
+  }
+
+  .popup {
+    width: 90%;
+    max-height: 70vh;
+    font-size: 15px;
+  }
+
+  .light {
+    font-size: 20px;
+  }
+
+  .treasure img {
+    width: 120px;
+  }
+}
+
+/* استجابة للشاشات المتوسطة */
+@media (max-width: 900px) {
+  .station {
+    width: 70%;
+  }
+
+  .popup {
+    width: 80%;
+  }
+}
+.map {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  position: relative;
+}
+
+.station {
+  position: relative;
+}
+
+.station::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 40px;
+  background: linear-gradient(to bottom, #6a1b9a, transparent);
+  animation: pulseLine 2s infinite;
+}
+
+.station:last-of-type::after {
+  display: none;
+}
+
+@keyframes pulseLine {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+
+
